@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comprar Boletos | MNA â€” Museo Nacional de Antropologia</title>
+    <meta name="description" content="Compra tus boletos de entrada al Museo Nacional de Antropologia de Mexico. Acceso general, residentes y dias de entrada gratuita.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../Hoja De Estilo/Style.css">`n    <link rel="stylesheet" href="../Hoja De Estilo/premium.css">
+    <link rel="stylesheet" href="../Hoja De Estilo/boletos.css">
+    <script src="../Scripts/main.js" defer></script>
+    <script src="../Scripts/boletos.js" defer></script>
+</head>
+<body>
+    <div class="main-wrapper pagina-interna">
+        <header class="header-principal">
+            <a class="logo-mna" href="Index.Html" aria-label="Inicio Museo Nacional de Antropologia">
+                <span class="siglas">MNA</span>
+                <span class="texto-logo">Museo Nacional de<br>Antropologia</span>
+            </a>
+            <div class="contenedor-navegacion">
+                <div class="barra-utilidades">
+                    <div class="selector-idioma"><a href="#" class="activo">ES</a> / <a href="en/boletos.html">EN</a></div>
+                    <a href="boletos.html" class="btn-boletos activo">Comprar boletos</a>
+                </div>
+                <nav class="menu-principal" aria-label="Menu principal">
+                    <ul>
+                        <li><a href="exposiciones.html">Exposiciones</a></li>
+                        <li><a href="secciones.html">Secciones</a></li>
+                        <li><a href="visita.html">Visita</a></li>
+                        <li><a href="museo.html">El museo</a></li>
+                        <li><a href="publicaciones.html">Publicaciones</a></li>
+                        <li><a href="investigacion.html">Investigacion</a></li>
+                        <li><a href="tienda.html">Tienda</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <main class="contenido-museo">
+            <!-- HERO -->
+            <section class="pagina-hero reveal">
+                <span class="sobrelinea reveal delay-1">Boletos</span>
+                <h1 class="reveal delay-2">Planifica tu visita al MNA</h1>
+                <p class="reveal delay-3">Reserva tu entrada con anticipacion y disfruta una experiencia cultural unica. Selecciona el tipo de acceso que te corresponde.</p>
+            </section>
+
+            <!-- TARJETAS DE BOLETOS -->
+            <section class="bloque-editorial reveal delay-1" id="compra">
+                <div class="encabezado-seccion">
+                    <span class="sobrelinea reveal delay-1">Elige tu acceso</span>
+                    <h2 class="reveal delay-2">Tipos de boleto</h2>
+                </div>
+
+                <div class="boletos-grid">
+                    <!-- Boleto General -->
+                    <article class="boleto-card-nueva" id="card-general" data-tipo="general" data-precio="210">
+                        <div class="boleto-tipo-icono">🏛️</div>
+                        <div class="boleto-tipo-label">General</div>
+                        <div class="boleto-precio-display">$210.00 <small>MXN</small></div>
+                        <ul class="boleto-beneficios">
+                            <li>✓ Acceso completo a las 22 salas</li>
+                            <li>✓ Recorrido por el patio central</li>
+                            <li>✓ Visita a exposiciones temporales</li>
+                            <li>✓ Audio guia disponible</li>
+                        </ul>
+                        <button class="btn-seleccionar-boleto" id="btn-general">Seleccionar</button>
+                    </article>
+
+                    <!-- Boleto Residentes -->
+                    <article class="boleto-card-nueva featured" id="card-residente" data-tipo="residente" data-precio="105">
+                        <div class="boleto-featured-badge">Mas popular</div>
+                        <div class="boleto-tipo-icono">🇲🇽</div>
+                        <div class="boleto-tipo-label">Residentes</div>
+                        <div class="boleto-precio-display">$105.00 <small>MXN</small></div>
+                        <ul class="boleto-beneficios">
+                            <li>✓ 50% de descuento</li>
+                            <li>✓ Para nacionales y extranjeros residentes</li>
+                            <li>✓ Presenta ID vigente en acceso</li>
+                            <li>✓ Acceso completo al museo</li>
+                        </ul>
+                        <button class="btn-seleccionar-boleto" id="btn-residente">Seleccionar</button>
+                    </article>
+
+                    <!-- Acceso gratuito -->
+                    <article class="boleto-card-nueva" id="card-gratuito" data-tipo="gratuito" data-precio="0">
+                        <div class="boleto-tipo-icono">🎁</div>
+                        <div class="boleto-tipo-label">Gratuito</div>
+                        <div class="boleto-precio-display">$0.00 <small>MXN</small></div>
+                        <ul class="boleto-beneficios">
+                            <li>✓ Domingos para publico nacional</li>
+                            <li>✓ Mayores de 60 anos y menores de 13</li>
+                            <li>✓ Estudiantes con credencial INAH</li>
+                            <li>✓ Personas con discapacidad</li>
+                        </ul>
+                        <button class="btn-seleccionar-boleto" id="btn-gratuito">Reservar lugar</button>
+                    </article>
+                </div>
+            </section>
+
+            <!-- FORMULARIO DE COMPRA (se despliega al seleccionar tipo) -->
+            <section class="bloque-editorial boleto-formulario-section reveal delay-2" id="formulario-boleto-section" style="display:none;">
+                <div class="encabezado-seccion">
+                    <span class="sobrelinea" id="form-boleto-tipo-label">General</span>
+                    <h2>Datos de tu reserva</h2>
+                </div>
+
+                <form class="boleto-form" id="form-boletos" novalidate>
+                    <input type="hidden" id="boleto-tipo-input" name="tipo_boleto" value="">
+                    <input type="hidden" id="boleto-precio-input" name="precio_unitario" value="">
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="boleto-nombre">Nombre completo *</label>
+                            <input type="text" id="boleto-nombre" name="nombre_cliente" placeholder="Juan Perez Garcia" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="boleto-email">Correo electronico *</label>
+                            <input type="email" id="boleto-email" name="email_cliente" placeholder="correo@ejemplo.com" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="boleto-telefono">Telefono (opcional)</label>
+                            <input type="tel" id="boleto-telefono" name="telefono" placeholder="55 1234 5678">
+                        </div>
+                        <div class="form-group">
+                            <label for="boleto-fecha">Fecha de visita *</label>
+                            <input type="date" id="boleto-fecha" name="fecha_visita" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="boleto-cantidad">Numero de boletos *</label>
+                            <div class="cantidad-control">
+                                <button type="button" class="cantidad-btn" id="boleto-cantidad-menos">−</button>
+                                <input type="number" id="boleto-cantidad" name="cantidad" value="1" min="1" max="20" required>
+                                <button type="button" class="cantidad-btn" id="boleto-cantidad-mas">+</button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Total estimado</label>
+                            <div class="boleto-total-display" id="boleto-total-display">$210.00 MXN</div>
+                        </div>
+                    </div>
+
+                    <div class="boleto-aviso" id="boleto-aviso-gratuito" style="display:none;">
+                        <span>ℹ️</span>
+                        <p>Para acceso gratuito, presenta tu credencial o identificacion correspondiente en los torniquetes de entrada.</p>
+                    </div>
+
+                    <div class="boleto-form-acciones">
+                        <button type="button" class="cta cta-secundaria" id="btn-cancelar-boleto">← Cambiar tipo</button>
+                        <button type="submit" class="cta cta-principal" id="btn-reservar-boleto">
+                            <span class="btn-texto-b">Confirmar reserva</span>
+                            <span class="btn-spinner-b" style="display:none;">⟳</span>
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- PREGUNTAS FRECUENTES -->
+            <section class="bloque-editorial reveal delay-2">
+                <div class="encabezado-seccion">
+                    <span class="sobrelinea reveal delay-1">Informacion</span>
+                    <h2>Preguntas frecuentes</h2>
+                </div>
+                <div style="max-width: 800px;">
+                    <div class="faq-item activo">
+                        <div class="faq-pregunta">
+                            ¿Quienes tienen entrada gratuita?
+                            <span>+</span>
+                        </div>
+                        <div class="faq-respuesta" style="display: block;">
+                            La entrada es gratuita para personas mayores de 60 anos, menores de 13 anos, jubilados, pensionados, personas con discapacidad, profesores y estudiantes en activo, pasantes e investigadores con credencial vigente del INAH. Los domingos la entrada es gratuita para el publico nacional y extranjeros residentes en Mexico.
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-pregunta">
+                            ¿Necesito imprimir mis boletos?
+                            <span>+</span>
+                        </div>
+                        <div class="faq-respuesta">
+                            No es necesario. Puedes mostrar tu numero de confirmacion directamente desde tu telefono movil. En la entrada te pediran el numero de reserva registrado a tu nombre.
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-pregunta">
+                            ¿Puedo tomar fotografias?
+                            <span>+</span>
+                        </div>
+                        <div class="faq-respuesta">
+                            Si, esta permitido tomar fotografias sin flash en las salas de exhibicion permanente. Para uso de tripies, luces o equipo profesional se requiere un permiso especial. La grabacion de video tiene un costo adicional.
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-pregunta">
+                            ¿Cuales son los horarios del museo?
+                            <span>+</span>
+                        </div>
+                        <div class="faq-respuesta">
+                            El museo abre de martes a domingo de 9:00 a 18:00 horas. Los lunes permanece cerrado para labores de mantenimiento. Te recomendamos llegar al menos 30 minutos antes del cierre.
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- MODAL DE EXITO BOLETOS -->
+        <div class="modal-overlay" id="modal-exito-boleto" style="display:none;">
+            <div class="modal-contenedor modal-exito-contenedor">
+                <div class="exito-icono">🎟️</div>
+                <h2>¡Reserva confirmada!</h2>
+                <p>Tu entrada ha sido registrada exitosamente. Presenta tu numero de confirmacion en los torniquetes.</p>
+                <div class="exito-detalles" id="exito-detalles-boleto"></div>
+                <button class="cta cta-principal" id="btn-cerrar-exito-boleto">Perfecto, gracias</button>
+            </div>
+        </div>
+
+        <footer class="footer-principal">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>MNA</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6;">El Museo Nacional de Antropologia protege el patrimonio indigena y el legado arqueologico de Mexico para las generaciones futuras.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Explora</h4>
+                    <ul>
+                        <li><a href="exposiciones.html">Exposiciones</a></li>
+                        <li><a href="secciones.html">Secciones</a></li>
+                        <li><a href="museo.html">El museo</a></li>
+                        <li><a href="investigacion.html">Investigacion</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Servicios</h4>
+                    <ul>
+                        <li><a href="visita.html">Planear visita</a></li>
+                        <li><a href="boletos.html">Comprar boletos</a></li>
+                        <li><a href="publicaciones.html">Publicaciones</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contacto</h4>
+                    <ul>
+                        <li><a href="#">Atencion al visitante</a></li>
+                        <li><a href="#">Prensa</a></li>
+                        <li><a href="#">Aviso de privacidad</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 Museo Nacional de Antropologia. Todos los derechos reservados.
+            </div>
+        </footer>
+    </div>
+</body>
+</html>

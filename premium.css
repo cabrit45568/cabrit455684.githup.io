@@ -1,0 +1,455 @@
+/* ============================================
+   MNA PREMIUM ENHANCEMENTS - v2.0
+   Mejoras globales de diseño y estética
+   ============================================ */
+
+/* --------- VARIABLES EXTENDIDAS --------- */
+:root {
+    --bg-secondary: #0e0d0b;
+    --gold-light: #e8c97a;
+    --gold-dark: #a8852f;
+    --surface-raised: #262219;
+    --glow-gold: rgba(214, 180, 108, 0.12);
+    --radius-lg: 1.5rem;
+    --radius-xl: 2rem;
+}
+
+/* --------- SCROLL SUAVE Y SELECCIÓN --------- */
+::selection {
+    background: rgba(214, 180, 108, 0.3);
+    color: var(--text-primary);
+}
+
+/* --------- SCROLLBAR PERSONALIZADO --------- */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-color); }
+::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent-gold); }
+
+/* --------- HEADER MEJORADO --------- */
+.header-principal {
+    transition: top 0.4s ease, background 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+.siglas {
+    background: linear-gradient(135deg, rgba(214,180,108,0.22) 0%, rgba(164,95,61,0.15) 100%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 0 20px rgba(214,180,108,0.08);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.logo-mna:hover .siglas {
+    box-shadow: 0 0 25px rgba(214,180,108,0.25);
+    transform: rotate(-3deg) scale(1.05);
+}
+
+/* --------- BOTONES CTA MEJORADOS --------- */
+.cta-principal {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--accent-gold) 0%, var(--gold-light) 50%, var(--accent-gold) 100%);
+    background-size: 200% 200%;
+    transition: background-position 0.5s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cta-principal:hover {
+    background-position: right center;
+    box-shadow: 0 8px 30px rgba(214,180,108,0.4), 0 0 60px rgba(214,180,108,0.1);
+    transform: translateY(-4px);
+}
+
+.cta-secundaria {
+    border: 1px solid rgba(244,239,229,0.2);
+    transition: border-color 0.3s ease, background 0.3s ease, transform 0.3s ease;
+}
+
+.cta-secundaria:hover {
+    border-color: var(--accent-gold);
+    background: rgba(214,180,108,0.08);
+    transform: translateY(-4px);
+}
+
+/* --------- HERO MEJORADO --------- */
+.capa-overlay {
+    background:
+        radial-gradient(ellipse at 20% 50%, rgba(164,95,61,0.18) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 50%, rgba(47,125,105,0.12) 0%, transparent 50%),
+        linear-gradient(180deg, rgba(8,8,7,0.4) 0%, rgba(8,8,7,0.2) 40%, rgba(8,8,7,0.85) 100%);
+}
+
+.titulo-principal {
+    background: linear-gradient(135deg, #f4efe5 30%, var(--accent-gold) 70%, #f4efe5 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-size: 200% 200%;
+    animation: shimmerText 6s ease infinite;
+}
+
+@keyframes shimmerText {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+.datos-hero article {
+    transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+    cursor: default;
+}
+
+.datos-hero article:hover {
+    transform: translateY(-4px);
+    border-color: rgba(214,180,108,0.3);
+    background: rgba(214,180,108,0.06);
+}
+
+/* --------- ETIQUETAS / SOBRELINEAS --------- */
+.etiqueta-hero, .sobrelinea, .aviso-tag {
+    background: linear-gradient(135deg, rgba(214,180,108,0.12), rgba(164,95,61,0.08));
+    border-color: rgba(214,180,108,0.3);
+    transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+/* --------- SECCION SPLIT MEJORADA --------- */
+.seccion-split {
+    border: 1px solid var(--border-color);
+    transition: box-shadow 0.5s ease;
+}
+
+.seccion-split:hover {
+    box-shadow: 0 40px 100px rgba(0,0,0,0.5), 0 0 60px rgba(214,180,108,0.04);
+}
+
+.split-badge {
+    border-radius: 1rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+.split-texto {
+    background: linear-gradient(135deg, #201d18 0%, #1a1712 100%);
+    border-left: 1px solid var(--border-color);
+}
+
+/* --------- TARJETAS DE CONTENIDO MEJORADAS --------- */
+.tarjeta-contenido {
+    transition: transform 0.4s cubic-bezier(0.2,0.8,0.2,1), box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+.tarjeta-contenido:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.45), 0 0 40px rgba(214,180,108,0.06);
+    border-color: rgba(214,180,108,0.25);
+}
+
+/* --------- TARJETAS DE AVISO --------- */
+.aviso-card {
+    transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.3s ease;
+    border-color: rgba(244,239,229,0.08);
+}
+
+.aviso-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(214,180,108,0.2);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.4), 0 0 30px rgba(214,180,108,0.05);
+}
+
+.aviso-card h3 {
+    transition: color 0.3s ease;
+}
+
+.aviso-card:hover h3 {
+    color: var(--accent-gold);
+}
+
+/* --------- PAGINA HERO MEJORADA --------- */
+.pagina-hero {
+    border-bottom: 1px solid rgba(214,180,108,0.1);
+    margin-bottom: 2rem;
+}
+
+.pagina-hero h1 {
+    background: linear-gradient(135deg, var(--text-primary) 50%, rgba(214,180,108,0.8));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* --------- GALERIA MEJORADA --------- */
+.galeria-item {
+    border: 1px solid transparent;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.4s ease;
+}
+
+.galeria-item:hover {
+    border-color: rgba(214,180,108,0.3);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    transform: translateY(-4px);
+}
+
+/* --------- FAQ MEJORADO --------- */
+.faq-item {
+    border-bottom-color: rgba(214,180,108,0.12);
+    transition: background 0.3s ease;
+}
+
+.faq-item:hover {
+    background: rgba(214,180,108,0.02);
+}
+
+.faq-pregunta {
+    transition: color 0.3s ease;
+    user-select: none;
+}
+
+.faq-item.activo .faq-pregunta {
+    color: var(--accent-gold);
+}
+
+/* --------- FOOTER PREMIUM --------- */
+.footer-principal {
+    background: linear-gradient(180deg, #050504 0%, #030302 100%);
+    border-top: 1px solid rgba(214,180,108,0.15);
+    padding: 5rem 1rem 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.footer-principal::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(214,180,108,0.4), transparent);
+}
+
+.footer-principal::after {
+    content: 'MNA';
+    position: absolute;
+    bottom: 1rem;
+    right: 3%;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 10rem;
+    font-weight: 700;
+    color: rgba(214,180,108,0.03);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+    letter-spacing: 0.1em;
+}
+
+.footer-col h4 {
+    position: relative;
+    padding-bottom: 0.75rem;
+    margin-bottom: 1.25rem;
+}
+
+.footer-col h4::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 2rem;
+    height: 1px;
+    background: var(--accent-gold);
+    opacity: 0.6;
+}
+
+.footer-col a {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.15rem 0;
+    transition: color 0.25s ease, gap 0.25s ease, padding-left 0.25s ease;
+}
+
+.footer-col a:hover {
+    color: var(--accent-gold);
+    padding-left: 0.4rem;
+}
+
+.footer-col a::before {
+    content: '→';
+    font-size: 0.7rem;
+    opacity: 0;
+    transform: translateX(-5px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.footer-col a:hover::before {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* --------- BLOQUE EDITORIAL ESPACIOS --------- */
+.bloque-editorial {
+    padding-bottom: clamp(5rem, 9vw, 8rem);
+}
+
+.bloque-editorial .encabezado-seccion {
+    margin-bottom: 3rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid rgba(214,180,108,0.1);
+}
+
+/* --------- NUMERO ANIMADO --------- */
+@keyframes countUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.datos-hero strong {
+    animation: countUp 0.8s ease forwards;
+}
+
+/* --------- PROGRESS INDICATOR EN HERO --------- */
+.hero-line {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, rgba(214,180,108,0.4) 50%, transparent 100%);
+}
+
+/* --------- SECCIÓN PROXIMAS MEJORADAS --------- */
+.proxima-card {
+    background: var(--surface-soft);
+    border-color: rgba(214,180,108,0.12);
+    transition: transform 0.4s cubic-bezier(0.2,0.8,0.2,1), box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+.proxima-card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(214,180,108,0.35);
+    box-shadow: 0 30px 70px rgba(0,0,0,0.5), 0 0 40px rgba(214,180,108,0.08);
+}
+
+/* --------- GLOW EN LINKS ACTIVOS --------- */
+.menu-principal a.activo {
+    background: rgba(214,180,108,0.12);
+    color: var(--accent-gold);
+    box-shadow: 0 0 20px rgba(214,180,108,0.08);
+}
+
+/* --------- ANIMACION DE ENTRADA PARA PAGINAS --------- */
+.contenido-museo {
+    animation: fadeInPage 0.5s ease;
+}
+
+@keyframes fadeInPage {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --------- MEJORAS TARJETAS SECCION --------- */
+.seccion-card {
+    box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+}
+
+/* --------- SALA HOME CARD --------- */
+.sala-home-card {
+    border: 1px solid transparent;
+    transition: transform 0.5s ease, box-shadow 0.5s ease, border-color 0.5s ease;
+}
+
+.sala-home-card:hover {
+    border-color: rgba(214,180,108,0.25);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5), 0 0 30px rgba(214,180,108,0.06);
+}
+
+/* --------- HIGHLIGHT SECCIONES INTERNAS --------- */
+.pagina-interna::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent-copper), var(--accent-gold), var(--accent-jade));
+    z-index: 9999;
+    pointer-events: none;
+}
+
+/* --------- LIGHTBOX MEJORADO --------- */
+.lightbox-close {
+    background: rgba(255,255,255,0.05);
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    border: 1px solid rgba(255,255,255,0.1);
+    top: 1.5rem;
+    right: 2rem;
+}
+
+.lightbox-close:hover {
+    background: rgba(214,180,108,0.15);
+    border-color: var(--accent-gold);
+}
+
+/* --------- RESPONSIVE EXTRAS --------- */
+@media (max-width: 768px) {
+    .pagina-interna::before { height: 2px; }
+    .footer-principal::after { display: none; }
+    .cta-principal, .cta-secundaria { padding: 0.9rem 1.5rem; }
+}
+
+/* --------- MICROANIMACIONES --------- */
+@keyframes pulseGold {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(214,180,108,0.2); }
+    50% { box-shadow: 0 0 0 10px rgba(214,180,108,0); }
+}
+
+.btn-boletos {
+    animation: none;
+    transition: all 0.3s ease;
+}
+
+.btn-boletos:hover {
+    color: var(--accent-gold);
+    animation: pulseGold 1.5s ease infinite;
+}
+
+/* --------- SECCIONES HEADERS --------- */
+.encabezado-seccion h2 {
+    position: relative;
+}
+
+/* --------- LINEAS DECORATIVAS --------- */
+.pagina-hero .sobrelinea {
+    position: relative;
+}
+
+/* --------- TARJETA BOLETO EXTRA PREMIUM --------- */
+.boleto-card-nueva.featured .btn-seleccionar-boleto {
+    background: var(--accent-gold);
+    color: #000;
+    box-shadow: 0 8px 25px rgba(214,180,108,0.35);
+}
+
+/* --------- FORM INPUTS FOCUS GLOW --------- */
+.form-group input:focus,
+.form-group select:focus {
+    box-shadow: 0 0 0 3px rgba(214,180,108,0.1);
+}
+
+/* --------- OVERRIDE: SECCIONES INTERNAS CON DEGRADADO SUTIL --------- */
+.contenido-museo > section:first-child {
+    position: relative;
+}
+
+.contenido-museo > section:first-child::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 40%;
+    height: 100%;
+    background: radial-gradient(ellipse at 100% 50%, rgba(47,125,105,0.06), transparent 70%);
+    pointer-events: none;
+    z-index: -1;
+}

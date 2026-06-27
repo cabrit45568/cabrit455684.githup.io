@@ -1,0 +1,358 @@
+/* ============================================
+   BOLETOS MNA - Estilos especificos
+   ============================================ */
+
+/* Grid de tipos de boleto */
+.boletos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+}
+
+.boleto-card-nueva {
+    background: var(--surface-soft);
+    border: 1px solid var(--border-color);
+    border-radius: 1.5rem;
+    padding: 2rem 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    cursor: pointer;
+}
+
+.boleto-card-nueva:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+    border-color: rgba(214,180,108,0.3);
+}
+
+.boleto-card-nueva.featured {
+    border-color: rgba(214,180,108,0.5);
+    background: linear-gradient(135deg, rgba(214,180,108,0.06) 0%, var(--surface-soft) 100%);
+    box-shadow: 0 0 40px rgba(214,180,108,0.08);
+}
+
+.boleto-featured-badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--accent-gold);
+    color: #000;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.3rem 1rem;
+    border-radius: 2rem;
+    white-space: nowrap;
+}
+
+.boleto-tipo-icono {
+    font-size: 2.5rem;
+    line-height: 1;
+}
+
+.boleto-tipo-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.boleto-precio-display {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 600;
+    color: var(--accent-gold);
+    line-height: 1;
+    margin: 0.25rem 0;
+}
+
+.boleto-precio-display small {
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--text-secondary);
+}
+
+.boleto-beneficios {
+    list-style: none;
+    padding: 0;
+    margin: 0.5rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex: 1;
+}
+
+.boleto-beneficios li {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    line-height: 1.4;
+}
+
+.btn-seleccionar-boleto {
+    width: 100%;
+    padding: 0.85rem;
+    background: transparent;
+    border: 1px solid var(--accent-gold);
+    color: var(--accent-gold);
+    border-radius: 0.75rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    letter-spacing: 0.05em;
+    margin-top: 0.5rem;
+}
+
+.btn-seleccionar-boleto:hover,
+.boleto-card-nueva.selected .btn-seleccionar-boleto {
+    background: var(--accent-gold);
+    color: #000;
+}
+
+/* --- Seccion del formulario de boletos --- */
+.boleto-formulario-section {
+    border-top: 1px solid var(--border-color);
+    animation: slideDown 0.4s ease;
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.boleto-form {
+    max-width: 760px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    margin-bottom: 1.25rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.form-group label {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+}
+
+.form-group input,
+.form-group select {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border-color);
+    border-radius: 0.6rem;
+    padding: 0.8rem 1rem;
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    transition: border-color 0.25s, background 0.25s;
+    width: 100%;
+    box-sizing: border-box;
+    -webkit-appearance: none;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--accent-gold);
+    background: rgba(214,180,108,0.04);
+}
+
+.form-group input::placeholder {
+    color: rgba(244,239,229,0.25);
+}
+
+/* Control de cantidad boletos */
+.cantidad-control {
+    display: flex;
+    align-items: stretch;
+    border: 1px solid var(--border-color);
+    border-radius: 0.6rem;
+    overflow: hidden;
+}
+
+.cantidad-btn {
+    background: rgba(255,255,255,0.04);
+    border: none;
+    color: var(--text-primary);
+    font-size: 1.2rem;
+    width: 44px;
+    cursor: pointer;
+    transition: background 0.2s;
+    flex-shrink: 0;
+}
+
+.cantidad-btn:hover {
+    background: rgba(214,180,108,0.15);
+    color: var(--accent-gold);
+}
+
+.cantidad-control input[type="number"] {
+    border: none;
+    border-left: 1px solid var(--border-color);
+    border-right: 1px solid var(--border-color);
+    border-radius: 0;
+    text-align: center;
+    flex: 1;
+    min-width: 0;
+    -moz-appearance: textfield;
+}
+
+.cantidad-control input[type="number"]::-webkit-outer-spin-button,
+.cantidad-control input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+}
+
+/* Total display */
+.boleto-total-display {
+    background: rgba(214,180,108,0.06);
+    border: 1px solid rgba(214,180,108,0.2);
+    border-radius: 0.6rem;
+    padding: 0.8rem 1rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--accent-gold);
+    display: flex;
+    align-items: center;
+}
+
+/* Aviso gratuito */
+.boleto-aviso {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    background: rgba(214,180,108,0.06);
+    border: 1px solid rgba(214,180,108,0.2);
+    border-radius: 0.75rem;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+.boleto-aviso p { margin: 0; }
+
+/* Botones del formulario */
+.boleto-form-acciones {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.boleto-form-acciones .cta {
+    flex: 1;
+    text-align: center;
+    padding: 1rem;
+}
+
+.btn-spinner-b {
+    display: inline-block;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Modal exito de boletos - Reutiliza estilos de tienda */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 8, 7, 0.88);
+    z-index: 99999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1.5rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.modal-overlay.activo {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-contenedor {
+    background: var(--bg-secondary, #141410);
+    border: 1px solid var(--border-color);
+    border-radius: 1.5rem;
+    padding: 2.5rem;
+    max-width: 480px;
+    width: 100%;
+    position: relative;
+    box-shadow: 0 40px 100px rgba(0,0,0,0.7);
+    animation: slideUp 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    text-align: center;
+}
+
+@keyframes slideUp {
+    from { transform: translateY(30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.exito-icono {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    animation: bounceIn 0.6s ease;
+}
+
+@keyframes bounceIn {
+    0% { transform: scale(0); opacity: 0; }
+    60% { transform: scale(1.2); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.modal-exito-contenedor h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+}
+
+.modal-exito-contenedor p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+}
+
+.exito-detalles {
+    background: rgba(214,180,108,0.06);
+    border: 1px solid rgba(214,180,108,0.2);
+    border-radius: 1rem;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 2rem;
+    text-align: left;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 2;
+}
+
+.exito-detalles strong {
+    color: var(--accent-gold);
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+    .form-row { grid-template-columns: 1fr; }
+    .boletos-grid { grid-template-columns: 1fr; }
+    .boleto-form-acciones { flex-direction: column; }
+}

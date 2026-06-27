@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda | MNA â€” Museo Nacional de Antropologia</title>
+    <meta name="description" content="Adquiere replicas, figuras y recuerdos exclusivos del Museo Nacional de Antropologia. Lleva contigo un pedazo del patrimonio cultural de Mexico.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../Hoja De Estilo/Style.css">`n    <link rel="stylesheet" href="../Hoja De Estilo/premium.css">
+    <link rel="stylesheet" href="../Hoja De Estilo/tienda.css">
+    <script src="../Scripts/main.js" defer></script>
+    <script src="../Scripts/tienda.js" defer></script>
+</head>
+<body>
+    <div class="main-wrapper pagina-interna">
+        <header class="header-principal">
+            <a class="logo-mna" href="Index.Html" aria-label="Inicio Museo Nacional de Antropologia">
+                <span class="siglas">MNA</span>
+                <span class="texto-logo">Museo Nacional de<br>Antropologia</span>
+            </a>
+            <div class="contenedor-navegacion">
+                <div class="barra-utilidades">
+                    <div class="selector-idioma"><a href="#" class="activo">ES</a> / <a href="en/tienda.html">EN</a></div>
+                    <a href="boletos.html" class="btn-boletos">Comprar boletos</a>
+                </div>
+                <nav class="menu-principal" aria-label="Menu principal">
+                    <ul>
+                        <li><a href="exposiciones.html">Exposiciones</a></li>
+                        <li><a href="secciones.html">Secciones</a></li>
+                        <li><a href="visita.html">Visita</a></li>
+                        <li><a href="museo.html">El museo</a></li>
+                        <li><a href="publicaciones.html">Publicaciones</a></li>
+                        <li><a href="investigacion.html">Investigacion</a></li>
+                        <li><a href="tienda.html" class="activo">Tienda</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <main class="contenido-museo">
+            <!-- HERO -->
+            <section class="pagina-hero tienda-hero reveal">
+                <span class="sobrelinea reveal delay-1">Tienda MNA</span>
+                <h1 class="reveal delay-2">Lleva el museo contigo</h1>
+                <p class="reveal delay-3">Replicas, figuras coleccionables y piezas artesanales inspiradas en el patrimonio arqueologico y etnografico de Mexico.</p>
+                <div class="tienda-stats reveal delay-3">
+                    <div class="stat-item">
+                        <span class="stat-num" id="total-productos">10</span>
+                        <span class="stat-label">Productos</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-num">100%</span>
+                        <span class="stat-label">Artesanal</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-num">MNA</span>
+                        <span class="stat-label">Oficial</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FILTROS -->
+            <section class="tienda-filtros reveal delay-1">
+                <button class="filtro-btn activo" data-filtro="todos" id="filtro-todos">Todos</button>
+                <button class="filtro-btn" data-filtro="Figuras" id="filtro-figuras">Figuras</button>
+                <button class="filtro-btn" data-filtro="Esculturas" id="filtro-esculturas">Esculturas</button>
+                <button class="filtro-btn" data-filtro="Replicas" id="filtro-replicas">Replicas</button>
+                <button class="filtro-btn" data-filtro="Sets" id="filtro-sets">Sets</button>
+                <button class="filtro-btn" data-filtro="Kits" id="filtro-kits">Kits</button>
+            </section>
+
+            <!-- CATALOGO DE PRODUCTOS -->
+            <section class="tienda-catalogo reveal delay-2" id="catalogo-productos">
+                <!-- Estado de carga -->
+                <div class="tienda-loading" id="tienda-loading">
+                    <div class="loading-spinner"></div>
+                    <p>Cargando catalogo...</p>
+                </div>
+                <!-- Grid de productos (se llena dinamicamente con JS) -->
+                <div class="productos-grid" id="productos-grid" style="display:none;"></div>
+                <!-- Mensaje de error si falla la carga -->
+                <div class="tienda-error" id="tienda-error" style="display:none;">
+                    <div class="error-icon">⚠️</div>
+                    <h3>No se pudo cargar el catalogo</h3>
+                    <p>Asegurate de que XAMPP este activo y la base de datos este inicializada.</p>
+                    <a href="../api/setup_db.php" class="cta cta-principal" target="_blank">Inicializar base de datos</a>
+                </div>
+            </section>
+        </main>
+
+        <!-- MODAL DE COMPRA -->
+        <div class="modal-overlay" id="modal-compra" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+            <div class="modal-contenedor">
+                <button class="modal-cerrar" id="modal-cerrar" aria-label="Cerrar">&times;</button>
+                
+                <div class="modal-producto-info" id="modal-producto-info">
+                    <img src="" alt="" id="modal-img" class="modal-producto-img no-lightbox">
+                    <div class="modal-producto-detalle">
+                        <span class="modal-categoria" id="modal-categoria"></span>
+                        <h2 id="modal-titulo"></h2>
+                        <p id="modal-descripcion"></p>
+                        <div class="modal-precio-grande" id="modal-precio"></div>
+                    </div>
+                </div>
+
+                <form class="modal-form" id="form-compra" novalidate>
+                    <input type="hidden" id="input-producto-id" name="producto_id">
+                    <input type="hidden" id="input-producto-precio" name="precio">
+
+                    <h3 class="modal-form-titulo">Datos de compra</h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="compra-nombre">Nombre completo *</label>
+                            <input type="text" id="compra-nombre" name="nombre_cliente" placeholder="Juan Perez" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="compra-email">Correo electronico *</label>
+                            <input type="email" id="compra-email" name="email_cliente" placeholder="correo@ejemplo.com" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="compra-telefono">Telefono (opcional)</label>
+                            <input type="tel" id="compra-telefono" name="telefono" placeholder="55 1234 5678">
+                        </div>
+                        <div class="form-group">
+                            <label for="compra-cantidad">Cantidad *</label>
+                            <div class="cantidad-control">
+                                <button type="button" class="cantidad-btn" id="cantidad-menos">−</button>
+                                <input type="number" id="compra-cantidad" name="cantidad" value="1" min="1" max="10" required>
+                                <button type="button" class="cantidad-btn" id="cantidad-mas">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-resumen" id="modal-resumen">
+                        <span>Total a pagar:</span>
+                        <span class="resumen-total" id="resumen-total">$0.00</span>
+                    </div>
+
+                    <button type="submit" class="cta cta-principal btn-comprar-submit" id="btn-comprar-submit">
+                        <span class="btn-texto">Confirmar compra</span>
+                        <span class="btn-spinner" style="display:none;">⟳</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- MODAL DE EXITO -->
+        <div class="modal-overlay" id="modal-exito" style="display:none;">
+            <div class="modal-contenedor modal-exito-contenedor">
+                <div class="exito-icono">✅</div>
+                <h2>¡Compra confirmada!</h2>
+                <p id="exito-mensaje">Tu pedido ha sido registrado exitosamente.</p>
+                <div class="exito-detalles" id="exito-detalles"></div>
+                <button class="cta cta-principal" id="btn-cerrar-exito">Seguir explorando</button>
+            </div>
+        </div>
+
+        <footer class="footer-principal">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>MNA</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6;">El Museo Nacional de Antropologia protege el patrimonio indigena y el legado arqueologico de Mexico para las generaciones futuras.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Explora</h4>
+                    <ul>
+                        <li><a href="exposiciones.html">Exposiciones</a></li>
+                        <li><a href="secciones.html">Secciones</a></li>
+                        <li><a href="museo.html">El museo</a></li>
+                        <li><a href="investigacion.html">Investigacion</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Servicios</h4>
+                    <ul>
+                        <li><a href="visita.html">Planear visita</a></li>
+                        <li><a href="boletos.html">Comprar boletos</a></li>
+                        <li><a href="publicaciones.html">Publicaciones</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contacto</h4>
+                    <ul>
+                        <li><a href="#">Atencion al visitante</a></li>
+                        <li><a href="#">Prensa</a></li>
+                        <li><a href="#">Aviso de privacidad</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 Museo Nacional de Antropologia. Todos los derechos reservados.
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
